@@ -1,4 +1,5 @@
-"""Each student's extracted marks and manual edits. No files, names or emails are kept."""
+"""Each student's extracted marks, manual edits and profile details. No files or emails are kept."""
+import json
 import os
 import sqlite3
 from contextlib import contextmanager
@@ -17,6 +18,7 @@ CREATE TABLE IF NOT EXISTS edits (
     user_id TEXT NOT NULL, code TEXT NOT NULL,
     internal INTEGER NOT NULL, external INTEGER NOT NULL, result TEXT NOT NULL,
     PRIMARY KEY (user_id, code));
+CREATE TABLE IF NOT EXISTS details (user_id TEXT PRIMARY KEY, data TEXT NOT NULL);
 """
 
 
@@ -43,15 +45,33 @@ def save_profile(con, user, usn, branch):
                 "DO UPDATE SET usn=excluded.usn, branch=excluded.branch", (user, usn, branch))
 
 
+def details(con, user):
+    """What the student typed into their profile."""
+    row = con.execute("SELECT data FROM details WHERE user_id=?", (user,)).fetchone()
+    return json.loads(row["data"]) if row else {}
+
+
+def save_details(con, user, data):
+    con.execute("INSERT INTO details VALUES (?,?) ON CONFLICT(user_id) DO UPDATE SET data=excluded.data",
+                (user, json.dumps(data)))
+
+
 def add_attempts(con, user, rows):
     """Uploading the same sheet twice changes nothing."""
+    # a grade card row has no marks: saved as -1, with its grade point in place of external
+    rows = [row if row.get("total") is not None else
+            {**row, "internal": -1, "external": row["points"], "total": -1} for row in rows]
     con.executemany(f"INSERT OR IGNORE INTO attempts (user_id, {', '.join(FIELDS)}) VALUES (?{', ?' * len(FIELDS)})",
                     [(user, *(row.get(f, False) for f in FIELDS)) for row in rows])
 
 
 def attempts(con, user):
-    return [{**dict(r), "reval": bool(r["reval"])} for r in con.execute(
+    rows = [{**dict(r), "reval": bool(r["reval"])} for r in con.execute(
         f"SELECT {', '.join(FIELDS)} FROM attempts WHERE user_id=? ORDER BY rowid", (user,))]
+    for row in rows:
+        if row["total"] < 0:
+            row.update(points=row["external"], internal=None, external=None, total=None)
+    return rows
 
 
 def edits(con, user):
@@ -76,5 +96,5 @@ def delete_semester(con, user, semester):
 
 
 def delete_user(con, user):
-    for table in ("profiles", "attempts", "edits"):
+    for table in ("profiles", "attempts", "edits", "details"):
         con.execute(f"DELETE FROM {table} WHERE user_id=?", (user,))

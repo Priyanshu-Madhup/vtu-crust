@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useAuth, UserButton } from '@clerk/react'
+import Download from './Download.jsx'
+import Dropdown from './Dropdown.jsx'
+import FetchResults from './FetchResults.jsx'
+import Greeting from './Greeting.jsx'
 import Overview from './Overview.jsx'
+import Profile from './Profile.jsx'
 import SemesterCard, { Confirm, FilePicker } from './Semester.jsx'
+import { downloadCard } from './card.js'
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
@@ -12,6 +18,18 @@ export default function Dashboard() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [over, setOver] = useState(false)
+  // semesters ticked for the card; null while the panel is closed
+  const [picked, setPicked] = useState(null)
+  const [fetching, setFetching] = useState(false)
+  // in the address, so the browser's back button leaves the profile
+  const [hash, setHash] = useState(window.location.hash)
+  const onProfile = hash === '#profile'
+
+  useEffect(() => {
+    const read = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', read)
+    return () => window.removeEventListener('hashchange', read)
+  }, [])
 
   const request = useCallback(
     async (path, { method = 'GET', body } = {}) => {
@@ -48,11 +66,13 @@ export default function Dashboard() {
     }
   }
 
-  useEffect(() => {
+  const load = useCallback(() => {
     request('/api/me')
       .then(setResult)
       .catch((e) => setError(e.message))
   }, [request])
+
+  useEffect(() => load(), [load])
 
   // only needed when the sheet has no USN we can read the branch from
   const needsBranch = result?.semesters.length > 0 && !result.student?.branch
@@ -78,7 +98,7 @@ export default function Dashboard() {
       className={`page${over ? ' over' : ''}`}
       onDragOver={(e) => {
         e.preventDefault()
-        setOver(true)
+        if (!onProfile) setOver(true)
       }}
       onDragLeave={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setOver(false)
@@ -86,20 +106,29 @@ export default function Dashboard() {
       onDrop={(e) => {
         e.preventDefault()
         setOver(false)
-        upload([...e.dataTransfer.files])
+        if (!onProfile) upload([...e.dataTransfer.files])
       }}
     >
       <header className="wrap top">
         <div>
-          <p className="label">VTU Crust</p>
-          <h1>Overview</h1>
+          {/* the brand stands alone over the results */}
+          <a className={onProfile ? 'label mark' : 'brand'} href="#home" title="Home page">
+            <img src="/logo.png" alt="" />
+            VTU Crust
+          </a>
+          {onProfile && <h1>Profile</h1>}
         </div>
         <div className="account">
-          <span className="pill">2022 scheme</span>
+          <a className="chip" href={onProfile ? '#' : '#profile'}>
+            {onProfile ? 'Back to results' : 'My profile'}
+          </a>
           <UserButton />
         </div>
       </header>
 
+      {onProfile ? (
+        <Profile request={request} onSaved={load} />
+      ) : (
       <main className="wrap">
         {result === null && !error && <div className="progress" />}
 
@@ -112,10 +141,14 @@ export default function Dashboard() {
             <FilePicker className="btn" onFiles={upload} busy={busy}>
               {busy ? 'Reading your results' : 'Choose files'}
             </FilePicker>
-            <p className="soft">Or drag them anywhere on this page. PDF, JPG, PNG or WebP, up to 10 MB each.</p>
+            <p className="soft">Or drag them anywhere on this page. PDF, JPG, PNG or WebP, up to 20 MB each.</p>
+            <button type="button" className="chip" aria-expanded={fetching} onClick={() => setFetching(!fetching)}>
+              Fetch my results from VTU
+            </button>
           </section>
         )}
 
+        {result && !empty && <Greeting result={result} />}
         {result && !empty && <Overview result={result} />}
 
         <div className="status" aria-live="polite">
@@ -132,6 +165,10 @@ export default function Dashboard() {
             <FilePicker className="btn" onFiles={upload} busy={busy}>
               {busy ? 'Working' : 'Add results'}
             </FilePicker>
+            <button type="button" className="chip" aria-expanded={picked !== null}
+              onClick={() => setPicked(picked ? null : result.semesters.map((s) => s.semester))}>
+              Download card
+            </button>
             <Confirm
               className="chip"
               busy={busy}
@@ -140,22 +177,34 @@ export default function Dashboard() {
             >
               Delete my data
             </Confirm>
+            <button type="button" className={`chip${fetching ? ' on' : ''}`} aria-expanded={fetching}
+              onClick={() => setFetching(!fetching)}>
+              Fetch my results
+            </button>
           </div>
+        )}
+
+        {result && fetching && <FetchResults student={result.student} busy={busy} onFiles={upload} />}
+
+        {result && !empty && picked && (
+          <Download
+            semesters={result.semesters}
+            picked={picked}
+            onPick={setPicked}
+            getToken={getToken}
+          />
         )}
 
         {needsBranch && branches.length > 0 && (
           <label className="branch">
             Your branch
-            <select
+            <Dropdown
+              searchable
               value={result.branch ?? ''}
               disabled={busy}
-              onChange={(e) => send('/api/branch', { method: 'PUT', body: { branch: e.target.value } })}
-            >
-              <option value="">Not selected</option>
-              {branches.map((name) => (
-                <option key={name}>{name}</option>
-              ))}
-            </select>
+              options={[['', 'Not selected'], ...branches.map((name) => [name, name])]}
+              onChange={(branch) => send('/api/branch', { method: 'PUT', body: { branch } })}
+            />
           </label>
         )}
 
@@ -181,16 +230,18 @@ export default function Dashboard() {
                 onEdit={(code, marks) => send(`/api/courses/${code}`, { method: 'PUT', body: marks })}
                 onRestore={(code) => send(`/api/courses/${code}/edit`, { method: 'DELETE' })}
                 onRemove={() => send(`/api/semesters/${semester.semester}`, { method: 'DELETE' })}
+                onDownload={() => downloadCard(getToken, [semester.semester]).catch((e) => setError(e.message))}
               />
             ))}
           </div>
         )}
       </main>
+      )}
 
       <footer className="wrap soft">
         <p>
-          Your marks and USN are saved to your account. Files are not kept. Photos and scans are sent
-          to an AI service (OpenRouter) to be read, including the name and USN on them.
+          Your marks and profile are saved to your account. Result files are not kept. Photos and scans are sent
+          to an outside service to be read, including the name and USN on them.
         </p>
         <p>An unofficial student tool, not affiliated with VTU. Your official grade card is the final word.</p>
       </footer>

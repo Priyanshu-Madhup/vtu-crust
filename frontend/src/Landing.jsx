@@ -1,4 +1,4 @@
-import { SignInButton, SignUpButton } from '@clerk/react'
+import { SignInButton, SignUpButton, UserButton } from '@clerk/react'
 import Overview from './Overview.jsx'
 
 // made-up results, only to show what the dashboard looks like
@@ -29,22 +29,46 @@ const STEPS = [
   ['Read your CGPA', 'With SGPA for each semester, credits earned and backlogs.'],
 ]
 
-export default function Landing() {
+// a sign-up button, or the way back for someone already signed in
+function Start({ signedIn, children }) {
+  if (signedIn) return <a className="btn" href="#">Go to my results</a>
+  return (
+    <SignUpButton mode="modal">
+      <button type="button" className="btn">
+        {children}
+      </button>
+    </SignUpButton>
+  )
+}
+
+export default function Landing({ signedIn }) {
   return (
     <div className="page">
       <header className="wrap top">
-        <span className="brand">VTU Crust</span>
+        <span className="brand">
+          <img src="/logo.png" alt="" />VTU Crust</span>
         <div className="account">
-          <SignInButton mode="modal">
-            <button type="button" className="chip">
-              Sign in
-            </button>
-          </SignInButton>
-          <SignUpButton mode="modal">
-            <button type="button" className="chip on">
-              Sign up
-            </button>
-          </SignUpButton>
+          {signedIn ? (
+            <>
+              <a className="chip on" href="#">
+                My results
+              </a>
+              <UserButton />
+            </>
+          ) : (
+            <>
+              <SignInButton mode="modal">
+                <button type="button" className="chip">
+                  Sign in
+                </button>
+              </SignInButton>
+              <SignUpButton mode="modal">
+                <button type="button" className="chip on">
+                  Sign up
+                </button>
+              </SignUpButton>
+            </>
+          )}
         </div>
       </header>
 
@@ -55,11 +79,7 @@ export default function Landing() {
             Upload your VTU results once. VTU Crust works out every SGPA and your CGPA, and keeps them
             ready for next semester.
           </p>
-          <SignUpButton mode="modal">
-            <button type="button" className="btn">
-              Get started
-            </button>
-          </SignUpButton>
+          <Start signedIn={signedIn}>Get started</Start>
         </section>
 
         <section className="preview" aria-label="Example dashboard with made-up results">
@@ -97,20 +117,16 @@ export default function Landing() {
           <div>
             <h2>Your files are never kept</h2>
             <p className="soft">
-              Only the marks and your USN are saved to your account, and you can delete them whenever
+              Only your marks and profile details are saved to your account, and you can delete them whenever
               you like.
             </p>
           </div>
-          <SignUpButton mode="modal">
-            <button type="button" className="btn">
-              Create your account
-            </button>
-          </SignUpButton>
+          <Start signedIn={signedIn}>Create your account</Start>
         </section>
       </main>
 
       <footer className="wrap soft">
-        <p>Photos and scans are sent to an AI service (OpenRouter) to be read, including the name and USN on them.</p>
+        <p>Photos and scans are sent to an outside service to be read, including the name and USN on them.</p>
         <p>An unofficial student tool, not affiliated with VTU. Your official grade card is the final word.</p>
       </footer>
     </div>

@@ -58,6 +58,7 @@ export default function Overview({ result }) {
           {plural(result.semesters.length, 'semester')}
         </p>
         <div className="who">
+          {result.name && <b>{result.name}</b>}
           {branch && <b>{branch.replace(/\(/, ' (')}</b>}
           {student && (
             <span className="soft">

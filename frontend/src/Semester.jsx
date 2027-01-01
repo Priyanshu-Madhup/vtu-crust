@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import Dropdown from './Dropdown.jsx'
 import { plural, two } from './format.js'
 
 export const ACCEPT = '.pdf,.jpg,.jpeg,.png,.webp'
@@ -46,6 +47,8 @@ export function Confirm({ className, busy, ask, onConfirm, children }) {
 }
 
 function EditRow({ course, busy, onSave, onRestore, onCancel }) {
+  const [result, setResult] = useState(['P', 'A'].includes(course.result) ? course.result : 'F')
+
   return (
     <li className="editing">
       <form
@@ -70,11 +73,12 @@ function EditRow({ course, busy, onSave, onRestore, onCancel }) {
         </label>
         <label>
           Result
-          <select name="result" defaultValue={['P', 'A'].includes(course.result) ? course.result : 'F'}>
-            <option value="P">Pass</option>
-            <option value="F">Fail</option>
-            <option value="A">Absent</option>
-          </select>
+          <Dropdown
+            name="result"
+            value={result}
+            options={[['P', 'Pass'], ['F', 'Fail'], ['A', 'Absent']]}
+            onChange={setResult}
+          />
         </label>
         <div className="actions">
           <button className="btn" disabled={busy}>
@@ -94,7 +98,7 @@ function EditRow({ course, busy, onSave, onRestore, onCancel }) {
   )
 }
 
-export default function SemesterCard({ semester, busy, onFiles, onEdit, onRestore, onRemove }) {
+export default function SemesterCard({ semester, busy, onFiles, onEdit, onRestore, onRemove, onDownload }) {
   const [editing, setEditing] = useState(null)
 
   return (
@@ -135,9 +139,9 @@ export default function SemesterCard({ semester, busy, onFiles, onEdit, onRestor
                 </span>
               </div>
               <p className="marks">
-                <em>{course.total}</em>
+                <em>{course.total ?? course.grade}</em>
                 <span className="soft">
-                  {course.internal} + {course.external}
+                  {course.total == null ? 'grade card' : `${course.internal} + ${course.external}`}
                   {course.improved_from != null && `, was ${course.improved_from}`}
                 </span>
               </p>
@@ -159,6 +163,9 @@ export default function SemesterCard({ semester, busy, onFiles, onEdit, onRestor
         <FilePicker className="btn ghost grow" onFiles={onFiles} busy={busy}>
           Add revaluation or makeup result
         </FilePicker>
+        <button type="button" className="btn ghost" disabled={busy} onClick={onDownload}>
+          Download SGPA card
+        </button>
         <Confirm className="btn ghost" busy={busy} ask="Press again to remove" onConfirm={onRemove}>
           Remove semester
         </Confirm>

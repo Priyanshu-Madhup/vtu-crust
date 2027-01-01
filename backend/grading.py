@@ -50,6 +50,12 @@ def letter_and_points(con, total, result):
                        (total,)).fetchone()
 
 
+def letter_for(con, points):
+    """The letter a grade point stands for."""
+    row = con.execute("SELECT letter FROM grades WHERE points=?", (points,)).fetchone()
+    return row[0] if row and points else "F"
+
+
 def average(courses):
     """Credit-weighted grade point average, rounded to 2 places, or None."""
     credits = sum(c["credits"] for c in courses)

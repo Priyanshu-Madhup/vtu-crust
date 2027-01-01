@@ -1,5 +1,6 @@
 """Check the Clerk session token sent with each request."""
 import base64
+import logging
 import os
 from functools import lru_cache
 from pathlib import Path
@@ -19,7 +20,8 @@ def _clerk():
     """(issuer, signing keys), both derived from the publishable key."""
     key = os.getenv("CLERK_PUBLISHABLE_KEY", "")
     if not key.startswith("pk_"):
-        raise HTTPException(500, "Sign-in is not configured: CLERK_PUBLISHABLE_KEY is missing.")
+        logging.error("CLERK_PUBLISHABLE_KEY is missing")
+        raise HTTPException(500, "Sign-in is not available right now.")
     encoded = key.split("_", 2)[2]
     host = base64.b64decode(encoded + "=" * (-len(encoded) % 4)).decode().rstrip("$")
     return f"https://{host}", jwt.PyJWKClient(f"https://{host}/.well-known/jwks.json")

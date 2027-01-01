@@ -5,6 +5,7 @@ the vision model (vision.py).
 """
 import io
 import re
+from concurrent.futures import ThreadPoolExecutor
 
 import fitz
 from PIL import Image, ImageOps
@@ -12,12 +13,19 @@ from PIL import Image, ImageOps
 import usn
 import vision
 
-MAX_PAGES = 6
+# room for all eight semesters and their revaluations in one file
+MAX_PAGES = 30
+MAX_SCANNED = 24  # each is a separate call to the model; grade cards add a key page each
 MAX_PIXELS = 40_000_000
 Image.MAX_IMAGE_PIXELS = MAX_PIXELS
 
 CODE = re.compile(r"^B[A-Z]{2,7}[0-9]{3}[A-Z]?$")
 STATUS = {"P", "F", "A", "W", "X", "NE"}
+
+
+# a grade card prints these instead of marks
+GRADES = {"O": 10, "A+": 9, "A": 8, "B+": 7, "B": 6, "C": 5, "P": 4, "F": 0}
+ROMAN = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII")
 
 
 class UnreadableFile(ValueError):
@@ -37,6 +45,19 @@ def _row(code, internal, external, total, result, semester):
             "result": result, "semester": semester, "unreadable": False}
 
 
+def _grade_row(code, grade, points, semester):
+    """One grade card row. It has no marks; the printed grade and point must agree."""
+    code = re.sub(r"\s", "", str(code or "")).upper()
+    grade = re.sub(r"\s", "", str(grade or "")).upper()
+    if not CODE.match(code) or grade not in GRADES or points not in (None, GRADES[grade]):
+        return {"code": code[:12] or "A row", "unreadable": True}
+    if type(semester) is not int or not 1 <= semester <= 8:
+        semester = int(re.search(r"\d{3}", code)[0][0])
+    return {"code": code, "internal": None, "external": None, "total": None,
+            "points": GRADES[grade], "result": "P" if GRADES[grade] else "F",
+            "semester": semester, "unreadable": False}
+
+
 def _reval(code, internal, old, old_result, final, final_result, semester):
     """A revaluation row lists external marks before and after: one attempt for each.
 
@@ -53,8 +74,12 @@ def _reval(code, internal, old, old_result, final, final_result, semester):
     return attempts or [{"code": str(code)[:12], "unreadable": True}]
 
 
-def parse_words(words):
-    """Rows from a text page's words: (x0, y0, x1, y1, text, ...)."""
+def parse_words(words, carried=None):
+    """Rows from a text page's words (x0, y0, x1, y1, text, ...), and the semester it ends in.
+
+    A page can hold several semesters, each under its own heading. Rows above the first
+    heading belong to `carried`, the semester the page before ended in.
+    """
     words = [(w[0], (w[1] + w[3]) / 2, w[3] - w[1], w[4]) for w in words]
     headings = []
     for x, y, height, text in words:
@@ -62,13 +87,17 @@ def parse_words(words):
             line = " ".join(w[3] for w in sorted(words) if abs(w[1] - y) < height * 0.7)
             if m := re.search(r"semester\s*:?\s*([1-8])", line, re.I):
                 headings.append((y, int(m[1])))
+            elif m := re.search(r"\b([IV]{1,4})\s+semester", line, re.I):  # "III Semester"
+                if m[1].upper() in ROMAN:
+                    headings.append((y, ROMAN.index(m[1].upper()) + 1))
+    headings.sort()
     revaluation = any(w[3] == "RV" for w in words)
     rows = []
     for x, y, height, text in sorted(words, key=lambda w: w[1]):
         if not CODE.match(text):
             continue
         line = sorted(w for w in words if w[0] > x and abs(w[1] - y) < height * 0.7)
-        semester = next((s for hy, s in reversed(headings) if hy < y), None)
+        semester = next((s for hy, s in reversed(headings) if hy < y), carried)
         if revaluation:
             # internal, old, result, RV, result, final, result
             cells = [int(t) if t.isdigit() else t for *_, t in line
@@ -76,6 +105,11 @@ def parse_words(words):
             cells += [None] * 7
             internal, old, old_result, rv, rv_result, final, final_result = cells[:7]
             rows += _reval(text, internal, old, old_result, final, final_result or rv_result, semester)
+            continue
+        # grade card: ... credits assigned, credits earned, letter grade, grade point
+        tail = [w[3] for w in line][-4:]
+        if len(tail) == 4 and tail[2] in GRADES and all(t.isdigit() for t in (tail[0], tail[1], tail[3])):
+            rows.append(_grade_row(text, tail[2], int(tail[3]), semester))
             continue
         numbers, status = [], None
         for w in line:
@@ -86,7 +120,7 @@ def parse_words(words):
                 break  # stop before the date column
         internal, external, total = numbers[-3:] if len(numbers) >= 3 else (None, None, None)
         rows.append(_row(text, internal, external, total, status, semester))
-    return rows
+    return rows, headings[-1][1] if headings else carried
 
 
 def _jpeg(image):
@@ -100,7 +134,9 @@ def _from_model(jpeg):
     found = vision.read(jpeg)
     rows = []
     for r in (r for r in found["rows"] if isinstance(r, dict)):
-        if "old" in r or "final" in r:
+        if r.get("grade"):
+            rows.append(_grade_row(r.get("code"), r.get("grade"), r.get("points"), r.get("semester")))
+        elif "old" in r or "final" in r:
             rows += _reval(r.get("code"), r.get("internal"), r.get("old"), r.get("old_result"),
                            r.get("final"), r.get("final_result"), r.get("semester"))
         else:
@@ -124,20 +160,32 @@ def _parse_pdf(data):
         raise UnreadableFile("This PDF is password protected.")
     if doc.page_count > MAX_PAGES:
         raise UnreadableFile(f"PDF has more than {MAX_PAGES} pages.")
-    rows, student, scanned = [], None, []
+    rows, students, scanned, semester = [], {}, [], None
     for page in doc:
-        rows += parse_words(page.get_text("words"))
+        found, semester = parse_words(page.get_text("words"), semester)
+        rows += found
         text = page.get_text()
-        if not student and (m := usn.PATTERN.search(text)):
-            student = usn.read(m[0])
+        if m := usn.PATTERN.search(text):
+            if who := usn.read(m[0]):
+                students[who["usn"]] = who
         if len(text.strip()) < 100 and page.get_images():
             scanned.append(page)
     # a sheet whose text holds no rows at all is read as pictures
-    for page in scanned if rows else list(doc):
-        found, who = _from_model(_page_image(page))
+    pictures = scanned if rows else list(doc)
+    if len(pictures) > MAX_SCANNED:
+        raise UnreadableFile(f"PDF has more than {MAX_SCANNED} scanned pages. Upload it in parts.")
+    # drawn one at a time (the PDF library is not thread safe), read a few at once, in page order
+    images = [_page_image(page) for page in pictures]
+    with ThreadPoolExecutor(4) as pool:
+        answers = list(pool.map(_from_model, images))
+    for found, who in answers:
         rows += found
-        student = student or who
-    return rows, student
+        if who:
+            students[who["usn"]] = who
+    # a joined file must not mix in someone else's sheet
+    if len(students) > 1:
+        raise UnreadableFile("This PDF holds results for more than one USN.")
+    return rows, next(iter(students.values()), None)
 
 
 def parse(data):

@@ -1,0 +1,1010 @@
+{
+ "source": "https://vtu.ac.in/",
+ "colleges": [
+  {
+   "name": "A J Institute of Engineering and Technology Mangaluru",
+   "district": "Dakshina Kannada",
+   "code": null
+  },
+  {
+   "name": "A.G.M. Rural College of Engineering and Technology, Varur",
+   "district": "Dharwad",
+   "code": "2AV"
+  },
+  {
+   "name": "ACS College of Engineering",
+   "district": "Bengaluru Urban",
+   "code": "1AH"
+  },
+  {
+   "name": "AMC Engineering College",
+   "district": "Bengaluru Rural",
+   "code": "1AM"
+  },
+  {
+   "name": "APS College of Engineering",
+   "district": "Bengaluru Urban",
+   "code": "1AP"
+  },
+  {
+   "name": "ATME College of Engineering",
+   "district": "Mysuru",
+   "code": null
+  },
+  {
+   "name": "Acharya Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1AY"
+  },
+  {
+   "name": "Acharya's NRV School of Architecture",
+   "district": "Bengaluru Urban",
+   "code": "1AA"
+  },
+  {
+   "name": "Achutha Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": null
+  },
+  {
+   "name": "Adichunchanagiri Institute of Technology",
+   "district": "Chikkamagaluru",
+   "code": "4AI"
+  },
+  {
+   "name": "Aditya Academy of Architecture & Design",
+   "district": "Bengaluru Urban",
+   "code": "1AN"
+  },
+  {
+   "name": "Aditya College of Engineering and Technology",
+   "district": "Bengaluru Urban",
+   "code": null
+  },
+  {
+   "name": "Akash Institute of Engineering & Technology",
+   "district": "Bengaluru Rural",
+   "code": null
+  },
+  {
+   "name": "Akshaya Institute of Technology",
+   "district": "Tumakuru",
+   "code": "1AK"
+  },
+  {
+   "name": "Alva's Institute of Engg. & Technology, Moodabidri",
+   "district": "Moodabidri",
+   "code": "4AL"
+  },
+  {
+   "name": "Amruta Institute of Engineering & Management Sciences",
+   "district": "Ramanagara",
+   "code": "1AR"
+  },
+  {
+   "name": "Angadi Institute of Technology and Management, Belagavi",
+   "district": "Belagavi",
+   "code": "2AG"
+  },
+  {
+   "name": "Angadi School of Architecture",
+   "district": "Belagavi",
+   "code": "2KF"
+  },
+  {
+   "name": "Anjuman Institute of Technology and Management, Bhatkal",
+   "district": "Uttara Kannada",
+   "code": "2AB"
+  },
+  {
+   "name": "Atria Institute of Technology",
+   "district": "Bengaluru",
+   "code": "1AT"
+  },
+  {
+   "name": "B.M.S. College of Engineering",
+   "district": "Bengaluru",
+   "code": "1BM"
+  },
+  {
+   "name": "BGS College of Engineering and Technology (Bgscet)",
+   "district": "Bengaluru Urban",
+   "code": null
+  },
+  {
+   "name": "BMS College of Architecture, Design and Planning, Bengaluru",
+   "district": "Bengaluru Urban",
+   "code": null
+  },
+  {
+   "name": "BMS Institute of Technology and Management",
+   "district": "Bengaluru",
+   "code": "1BY"
+  },
+  {
+   "name": "BMS School of Architecture",
+   "district": "Bengaluru Rural",
+   "code": "1BQ"
+  },
+  {
+   "name": "BNM Institute of Technology",
+   "district": "Bengaluru",
+   "code": "1BN"
+  },
+  {
+   "name": "Bahubali College of Engineering",
+   "district": "Hassan",
+   "code": "4BB"
+  },
+  {
+   "name": "Ballari Institute of Technology & Management, Ballari",
+   "district": "Ballari",
+   "code": null
+  },
+  {
+   "name": "Bangalore College of Engineering and Technology",
+   "district": "Bengaluru Urban",
+   "code": "1BC"
+  },
+  {
+   "name": "Bangalore Institute of Technology, Bangaluru",
+   "district": "Bengaluru",
+   "code": "1BI"
+  },
+  {
+   "name": "Bangalore Technological Institute",
+   "district": "Bengaluru Rural",
+   "code": "1BH"
+  },
+  {
+   "name": "Bapuji Institute of Engineering & Technology",
+   "district": "Davangere",
+   "code": "4BD"
+  },
+  {
+   "name": "Basav Engineering School of Technology-Zalki",
+   "district": "Vijayapura",
+   "code": "2VL"
+  },
+  {
+   "name": "Basavakalyan Engineering College",
+   "district": "Bidar",
+   "code": "3BK"
+  },
+  {
+   "name": "Basaveshwara Engineering College",
+   "district": "Bagalkot",
+   "code": "2BA"
+  },
+  {
+   "name": "Bearys Enviro Architecture Design School, Mangalore",
+   "district": "Dakshina Kannada",
+   "code": "4ED"
+  },
+  {
+   "name": "Bearys Institute of Technology, Mangalore",
+   "district": "Dakshina Kannada",
+   "code": "4BP"
+  },
+  {
+   "name": "Bharatesh Institute of Technology, Belagavi",
+   "district": "Belagavi",
+   "code": null
+  },
+  {
+   "name": "Bheemanna Khandre Institute of Technology",
+   "district": "Bidar",
+   "code": "3RB"
+  },
+  {
+   "name": "Biluru Gurubasava Mahaswamiji Institute of Technology, Mudhol",
+   "district": "Bagalkot",
+   "code": "2LB"
+  },
+  {
+   "name": "Bldeas V P Dr Pg Halakatti College of Engg and Tech., Vijayapur",
+   "district": "Vijayapura",
+   "code": null
+  },
+  {
+   "name": "Brindavan College of Engineering",
+   "district": "Bengaluru Urban",
+   "code": "1BO"
+  },
+  {
+   "name": "C Byregowda Institute of Technology",
+   "district": "Kolar",
+   "code": "1CK"
+  },
+  {
+   "name": "CMR Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1CR"
+  },
+  {
+   "name": "Cambridge Institute of Technology North Campus",
+   "district": "Bengaluru Rural",
+   "code": "1AJ"
+  },
+  {
+   "name": "Cambridge Institute of Technology, Bengaluru",
+   "district": "Bengaluru",
+   "code": "1CD"
+  },
+  {
+   "name": "Canara Engineering College",
+   "district": "Dakshina Kannada",
+   "code": "4CB"
+  },
+  {
+   "name": "Cauvery College of Engineering",
+   "district": "Mysuru",
+   "code": null
+  },
+  {
+   "name": "Cauvery Institute of Technology (Cit)",
+   "district": "Mandya",
+   "code": "4CA"
+  },
+  {
+   "name": "Channabasaveshwara Institute of Technology",
+   "district": "Tumakuru",
+   "code": "1CG"
+  },
+  {
+   "name": "City Engineering College",
+   "district": "Bengaluru Urban",
+   "code": "1CE"
+  },
+  {
+   "name": "Coorg Institute of Technology, Ponnampet",
+   "district": "Kodagu",
+   "code": null
+  },
+  {
+   "name": "Dayananda Sagar Academy of Technology and Management",
+   "district": "Bengaluru",
+   "code": "1DT"
+  },
+  {
+   "name": "Dayananda Sagar College of Architecture",
+   "district": "Bengaluru Urban",
+   "code": "1DC"
+  },
+  {
+   "name": "Dayananda Sagar College of Engineering Bangalore",
+   "district": "Bengaluru",
+   "code": "1DS"
+  },
+  {
+   "name": "Don Bosco Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1DB"
+  },
+  {
+   "name": "Dr H N National College of Engineering",
+   "district": "Bengaluru Urban",
+   "code": null
+  },
+  {
+   "name": "Dr Sri Sri Sri Shivakumara Mahaswamy College of Engineering",
+   "district": "Bengaluru Rural",
+   "code": "1CC"
+  },
+  {
+   "name": "Dr. Ambedkar Institute of Technology",
+   "district": "Bengaluru",
+   "code": "1DA"
+  },
+  {
+   "name": "Dr. T . Thimmaiah Institute of Technology",
+   "district": "Kolar",
+   "code": "1GV"
+  },
+  {
+   "name": "East Point College of Engineering and Technology",
+   "district": "Bengaluru Urban",
+   "code": "1EP"
+  },
+  {
+   "name": "East West College of Engineering",
+   "district": "Bengaluru Urban",
+   "code": "1EE"
+  },
+  {
+   "name": "East West Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1EW"
+  },
+  {
+   "name": "East West School of Architecture",
+   "district": "Bengaluru Urban",
+   "code": "1WS"
+  },
+  {
+   "name": "G Madegowda Institute of Technology",
+   "district": "Mandya",
+   "code": "4MG"
+  },
+  {
+   "name": "GM Institute of Technology",
+   "district": "Davanagere",
+   "code": "4GM"
+  },
+  {
+   "name": "GSSS Institute of Engineering & Technology for Women",
+   "district": "Mysuru",
+   "code": "4GW"
+  },
+  {
+   "name": "GSSS School of Architecture for Women",
+   "district": "Mysuru",
+   "code": null
+  },
+  {
+   "name": "Ghousia College of Engineering",
+   "district": "Ramanagara",
+   "code": "1GC"
+  },
+  {
+   "name": "Ghousia Institute of Technology for Women",
+   "district": "Bengaluru Urban",
+   "code": null
+  },
+  {
+   "name": "Global Academy of Technology",
+   "district": "Bengaluru",
+   "code": "1GA"
+  },
+  {
+   "name": "Gopalan College of Engineering and Mangement",
+   "district": "Bengaluru Urban",
+   "code": "1GD"
+  },
+  {
+   "name": "Gopalan School of Architecture and Planning",
+   "district": "Bengaluru Urban",
+   "code": "1GO"
+  },
+  {
+   "name": "Government Engineering College Bidar",
+   "district": "Bidar",
+   "code": null
+  },
+  {
+   "name": "Government Engineering College Chamarajanagar",
+   "district": "Chamarajanagar",
+   "code": "4GE"
+  },
+  {
+   "name": "Government Engineering College Gangavathi",
+   "district": "Koppal",
+   "code": null
+  },
+  {
+   "name": "Government Engineering College Huvinahadagali",
+   "district": "Ballari",
+   "code": "2GB"
+  },
+  {
+   "name": "Government Engineering College K R Pete",
+   "district": "Mysuru",
+   "code": null
+  },
+  {
+   "name": "Government Engineering College Mosalehosahalli",
+   "district": "Hassan",
+   "code": null
+  },
+  {
+   "name": "Government Engineering College Raichur",
+   "district": "Raichur",
+   "code": "3GU"
+  },
+  {
+   "name": "Government Engineering College Talakal",
+   "district": "Koppal",
+   "code": "2LG"
+  },
+  {
+   "name": "Government Engineering College, Challakere",
+   "district": "Chitradurga",
+   "code": null
+  },
+  {
+   "name": "Government Engineering College, Hassan",
+   "district": "Hassan",
+   "code": "4GK"
+  },
+  {
+   "name": "Government Engineering College, Haveri",
+   "district": "Haveri",
+   "code": "2GO"
+  },
+  {
+   "name": "Government Engineering College, Karwar",
+   "district": "Uttara Kannada",
+   "code": "2GP"
+  },
+  {
+   "name": "Government Engineering College, Kushalnagar",
+   "district": "Kodagu",
+   "code": "4GL"
+  },
+  {
+   "name": "Government Engineering College, Nargund",
+   "district": "Gadag",
+   "code": null
+  },
+  {
+   "name": "Government Engineering College, Ramanagara",
+   "district": "Ramanagara",
+   "code": "1GG"
+  },
+  {
+   "name": "Government Sri Krishnarajendra Silver Jubilee Technological Institute",
+   "district": "Bengaluru Urban",
+   "code": null
+  },
+  {
+   "name": "Govt. Tool Room & Training Centre",
+   "district": "Bengaluru",
+   "code": "1GT"
+  },
+  {
+   "name": "Guru Nanak Dev Engineering College Bidar",
+   "district": "Bidar",
+   "code": "3GN"
+  },
+  {
+   "name": "H M S School of Architecture",
+   "district": "Tumakuru",
+   "code": "1IT"
+  },
+  {
+   "name": "H. K. E. Society's Sir M Visvesvaraya College of Engineering. (Formerly H.K.E. SLN College of Engineering)",
+   "district": "Raichur",
+   "code": null
+  },
+  {
+   "name": "HKBK College of Engineering",
+   "district": "Bengaluru Urban",
+   "code": "1HK"
+  },
+  {
+   "name": "Hirasugar Institute of Technology",
+   "district": "Belagavi",
+   "code": "2HN"
+  },
+  {
+   "name": "Impact College of Engineering and Applied Sciences",
+   "district": "Bengaluru Urban",
+   "code": null
+  },
+  {
+   "name": "Impact School of Architecture",
+   "district": "Bengaluru Urban",
+   "code": "1IS"
+  },
+  {
+   "name": "JSS Academy of Technical Education, Bangalore",
+   "district": "Bengaluru Urban",
+   "code": "1JS"
+  },
+  {
+   "name": "Jain College of Engineering & Technology, Hubballi",
+   "district": "Dharwad",
+   "code": null
+  },
+  {
+   "name": "Jain College of Engineering and Research Belagavi",
+   "district": "Belagavi",
+   "code": "2JR"
+  },
+  {
+   "name": "Jain College of Engineering, Belagavi",
+   "district": "Belagavi",
+   "code": "2JI"
+  },
+  {
+   "name": "Jain Institute of Technology",
+   "district": "Davanagere",
+   "code": "4JD"
+  },
+  {
+   "name": "Jawaharlal Nehru New College of Engineering Shivamogga",
+   "district": "Shivamogga",
+   "code": "4JN"
+  },
+  {
+   "name": "Jnanavikas Institute of Technology",
+   "district": "Ramanagara",
+   "code": "1JV"
+  },
+  {
+   "name": "Jyothy Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1JT"
+  },
+  {
+   "name": "K N S Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1KN"
+  },
+  {
+   "name": "K S Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1KS"
+  },
+  {
+   "name": "K S School of Architecture",
+   "district": "Bengaluru Urban",
+   "code": "1KF"
+  },
+  {
+   "name": "K S School of Engineering and Management",
+   "district": "Bengaluru Urban",
+   "code": "1KG"
+  },
+  {
+   "name": "K.L.E College of Engineering & Technology, Chikodi",
+   "district": "Belagavi",
+   "code": "2KD"
+  },
+  {
+   "name": "K.L.E. Institute of Technology Hubballi",
+   "district": "Dharwad",
+   "code": "2KE"
+  },
+  {
+   "name": "K.V.G.COLLEGE of Engineering, Sullia",
+   "district": "Dakshina Kannada",
+   "code": "4KV"
+  },
+  {
+   "name": "KCT Engineering College",
+   "district": "Kalaburagi",
+   "code": "3KC"
+  },
+  {
+   "name": "KLS Vishwanathrao Deshpande Institute of Technology, Haliyal",
+   "district": "Uttara Kannada",
+   "code": "2VD"
+  },
+  {
+   "name": "Kalpataru Institute of Technology",
+   "district": "Tumakuru",
+   "code": "1KI"
+  },
+  {
+   "name": "Karavali Institute of Technology",
+   "district": "Dakshina Kannada",
+   "code": "4KM"
+  },
+  {
+   "name": "Karnatak Law Society's Gogte Institute of Technology (KLS Gogte Institute of Technology)",
+   "district": "Belagavi",
+   "code": "2GI"
+  },
+  {
+   "name": "Lingaraj Appa Engineering College Bidar",
+   "district": "Bidar",
+   "code": "3LA"
+  },
+  {
+   "name": "M S Engineering College",
+   "district": "Bengaluru Urban",
+   "code": "1ME"
+  },
+  {
+   "name": "M S Ramaiah Institute of Technology",
+   "district": "Bengaluru",
+   "code": "1MS"
+  },
+  {
+   "name": "MVJ College of Engineering",
+   "district": "Bengaluru",
+   "code": "1MJ"
+  },
+  {
+   "name": "Maharaja Institute of Technology Mysore",
+   "district": "Belwadi/Mysuru",
+   "code": "4MN"
+  },
+  {
+   "name": "Maharaja Institute of Technology Thandavapura",
+   "district": "Mysuru",
+   "code": null
+  },
+  {
+   "name": "Malik Sandal Institute of Art & Architecture, Vijayapur",
+   "district": "Vijayapura",
+   "code": "2MB"
+  },
+  {
+   "name": "Malnad College of Engineering",
+   "district": "Hassan",
+   "code": "4MC"
+  },
+  {
+   "name": "Mangalore Institute of Technology & Engineering",
+   "district": "Moodabidri",
+   "code": "4MT"
+  },
+  {
+   "name": "Maratha Mandal's Engineering College Belagavi",
+   "district": "Belagavi",
+   "code": "2MM"
+  },
+  {
+   "name": "Moodlakatte Institute of Technology",
+   "district": "Udupi",
+   "code": "4MK"
+  },
+  {
+   "name": "Mysore College of Engineering and Management",
+   "district": "Mysuru",
+   "code": "4MO"
+  },
+  {
+   "name": "Mysore School of Architecture",
+   "district": "Mysuru",
+   "code": "4MA"
+  },
+  {
+   "name": "Mysuru Royal Institute of Technology",
+   "district": "Mandya",
+   "code": "4MU"
+  },
+  {
+   "name": "Nagarjuna College of Engineering & Technology",
+   "district": "Bengaluru Rural",
+   "code": "1NC"
+  },
+  {
+   "name": "Navkis College of Engineering Hassan",
+   "district": "Hassan",
+   "code": "4YG"
+  },
+  {
+   "name": "Navodaya Institute of Technology",
+   "district": "Raichur",
+   "code": "3NA"
+  },
+  {
+   "name": "New Horizon College of Engineering",
+   "district": "Bengaluru",
+   "code": "1NH"
+  },
+  {
+   "name": "Nitte School of Architecture Planning & Design",
+   "district": "Bengaluru Urban",
+   "code": null
+  },
+  {
+   "name": "P A College of Engineering, Mangalore",
+   "district": "Dakshina Kannada",
+   "code": "4PA"
+  },
+  {
+   "name": "P D A College of Engineering",
+   "district": "Kalaburagi",
+   "code": "3PD"
+  },
+  {
+   "name": "P.E.S College of Engineering, Mandya",
+   "district": "Mandya",
+   "code": "3SL"
+  },
+  {
+   "name": "PES Institute of Technology and Management",
+   "district": "Shivamogga",
+   "code": "4PM"
+  },
+  {
+   "name": "Poojya Dr. Shivakumar Swamiji School of Architecture Kalaburagi",
+   "district": "Kalabrugi",
+   "code": "3NG"
+  },
+  {
+   "name": "Proudhadevaraya Institute of Technology",
+   "district": "Ballari",
+   "code": "3PG"
+  },
+  {
+   "name": "R V College of Architecture",
+   "district": "Bengaluru Urban",
+   "code": "1RW"
+  },
+  {
+   "name": "R V College of Engineering",
+   "district": "Bengaluru",
+   "code": "1RV"
+  },
+  {
+   "name": "R. R. Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1RI"
+  },
+  {
+   "name": "R.L. Jalappa Institute of Technology",
+   "district": "Bengaluru Rural",
+   "code": "1RL"
+  },
+  {
+   "name": "RNS Institute of Technology",
+   "district": "Bangalore",
+   "code": "1RN"
+  },
+  {
+   "name": "RNS School of Architecture",
+   "district": "Bengaluru Rural",
+   "code": "1RQ"
+  },
+  {
+   "name": "RTE Society's Rural Engineering College Hulkoti",
+   "district": "Gadag",
+   "code": null
+  },
+  {
+   "name": "RV Institute of Technology and Management",
+   "district": "Bengaluru Urban",
+   "code": "1RF"
+  },
+  {
+   "name": "Rajarajeswari College of Engineering",
+   "district": "Bengaluru",
+   "code": "1RR"
+  },
+  {
+   "name": "Rajeev Institute of Technology",
+   "district": "Hassan",
+   "code": "4RA"
+  },
+  {
+   "name": "Rajiv Gandhi Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1RG"
+  },
+  {
+   "name": "Rao Bahadur Y Mahabaleswarappa Engineering College",
+   "district": "Ballari",
+   "code": "3VC"
+  },
+  {
+   "name": "S J C Institute of Technology",
+   "district": "Chickballapur",
+   "code": "1SJ"
+  },
+  {
+   "name": "S J M Institute of Technology",
+   "district": "Chitradurga",
+   "code": "4SM"
+  },
+  {
+   "name": "S. E. A. College of Engineering & Technology",
+   "district": "Bengaluru Urban",
+   "code": "1SP"
+  },
+  {
+   "name": "S. G. Balekundri Institute of Technology, Belagavi",
+   "district": "Belagavi",
+   "code": "2BU"
+  },
+  {
+   "name": "SDM College of Engineering & Technology",
+   "district": "Dharwad",
+   "code": "2SD"
+  },
+  {
+   "name": "SDM Institute of Technology, Uijre",
+   "district": "Dakshina Kannada",
+   "code": null
+  },
+  {
+   "name": "SECAB Institute of Engineering & Technology Vijayapur",
+   "district": "Vijayapura",
+   "code": "2SA"
+  },
+  {
+   "name": "SJB Institute of Technology",
+   "district": "Kengeri/Bengaluru",
+   "code": "1JB"
+  },
+  {
+   "name": "SJB School of Architecture & Planning",
+   "district": "Bengaluru Urban",
+   "code": "1PC"
+  },
+  {
+   "name": "Sahyadri College of Engineering & Management",
+   "district": "Adyar/Mangaluru",
+   "code": "4SF"
+  },
+  {
+   "name": "Sai Vidya Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1VA"
+  },
+  {
+   "name": "Sambhram Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1ST"
+  },
+  {
+   "name": "Sampoorna Institute of Technology and Research",
+   "district": "Ramanagara",
+   "code": "1SZ"
+  },
+  {
+   "name": "Seshadripuram Institute of Technology",
+   "district": "Mysuru",
+   "code": null
+  },
+  {
+   "name": "Sha-Shib College of Engineering",
+   "district": "Chikkaballapur",
+   "code": "1HS"
+  },
+  {
+   "name": "Shetty Institute of Technology",
+   "district": "Kalaburagi",
+   "code": "3TS"
+  },
+  {
+   "name": "Shree Devi Institute of Technology",
+   "district": "Dakshina Kannada",
+   "code": "4SH"
+  },
+  {
+   "name": "Shri Madhwa Vadiraja Institute of Technology and Management",
+   "district": "Udupi",
+   "code": "4MW"
+  },
+  {
+   "name": "Shridevi Institute of Engineering and Technology Tumakuru",
+   "district": "Tumakuru",
+   "code": "1SV"
+  },
+  {
+   "name": "Siddaganga Institute of Technology",
+   "district": "Tumakuru",
+   "code": "1SI"
+  },
+  {
+   "name": "Sir M V School of Architecture",
+   "district": "Bengaluru Urban",
+   "code": "1IV"
+  },
+  {
+   "name": "Sir M. Visvesvaraya Institute of Technology",
+   "district": "Bengaluru Rural",
+   "code": "1MV"
+  },
+  {
+   "name": "Smt. Kamala & Sri Venkappa M Agadi College of Engineering & Technology, Laksmeshwar",
+   "district": "Gadag",
+   "code": "2KA"
+  },
+  {
+   "name": "Sri Basaveshwara Institute of Technology",
+   "district": "Tumakuru",
+   "code": "1SW"
+  },
+  {
+   "name": "Sri Krishna Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1KT"
+  },
+  {
+   "name": "Sri Revana Siddeshwara Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1RC"
+  },
+  {
+   "name": "Sri Sairam College of Engineering",
+   "district": "Bengaluru Urban",
+   "code": "1SB"
+  },
+  {
+   "name": "Sri Siddhartha School of Engineering (H M S Institute of Technology)",
+   "district": "Tumakuru",
+   "code": null
+  },
+  {
+   "name": "Sri Taralabalu Jagadguru Institute of Technology, Ranebennur",
+   "district": "Haveri",
+   "code": null
+  },
+  {
+   "name": "Sri Venkateshwara College of Engineering",
+   "district": "Bengaluru Urban",
+   "code": "1VE"
+  },
+  {
+   "name": "Srinivas Institute of Technology",
+   "district": "Dakshina Kannada",
+   "code": "4SN"
+  },
+  {
+   "name": "St Joseph Engineering College",
+   "district": "Mangaluru",
+   "code": "4SO"
+  },
+  {
+   "name": "T. John Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1TJ"
+  },
+  {
+   "name": "The National Institute of Engineering",
+   "district": "Mysuru",
+   "code": "4NI"
+  },
+  {
+   "name": "The Oxford College of Engineering",
+   "district": "Bengaluru Urban",
+   "code": "1OX"
+  },
+  {
+   "name": "The Oxford School of Architecture (Tosa)",
+   "district": "Bengaluru Urban",
+   "code": null
+  },
+  {
+   "name": "Tontadarya College of Engineering Gadag",
+   "district": "Gadag",
+   "code": null
+  },
+  {
+   "name": "VSM'S Somashekhar R. Kothiwale Institute of Technology, Nipani",
+   "district": "Belagavi",
+   "code": null
+  },
+  {
+   "name": "Veerappa Nisty Engineering College Shorapur",
+   "district": "Yadgir",
+   "code": "3VN"
+  },
+  {
+   "name": "Vemana Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1VI"
+  },
+  {
+   "name": "Vidya Vikas Institute of Engineering and Technology",
+   "district": "Mysuru",
+   "code": "4VM"
+  },
+  {
+   "name": "Vidyavardhaka College of Engineering",
+   "district": "Mysuru",
+   "code": "4VV"
+  },
+  {
+   "name": "Vijaya Vittala Institute of Technology, Bangalore",
+   "district": "Bengaluru Urban",
+   "code": "1VJ"
+  },
+  {
+   "name": "Vivekananda College of Engineering and Technology",
+   "district": "Dakshina Kannada",
+   "code": "4VP"
+  },
+  {
+   "name": "Vivekananda Institute of Technology",
+   "district": "Bengaluru Urban",
+   "code": "1VK"
+  },
+  {
+   "name": "Wadiyar Centre for Architecture",
+   "district": "Mysuru",
+   "code": "4CM"
+  },
+  {
+   "name": "Yenepoya Institute of Technology",
+   "district": "Dakshina Kannada",
+   "code": "4DM"
+  }
+ ]
+}

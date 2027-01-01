@@ -1,0 +1,53 @@
+{
+ "empty_files": [
+  "https://vtu.ac.in/pdf/2022_3to8/2biotechsch.pdf",
+  "https://vtu.ac.in/pdf/2022_3to8/3biotechsch.pdf",
+  "https://vtu.ac.in/pdf/2022_3to8/4biotechsch.pdf",
+  "https://vtu.ac.in/pdf/2022_3to8/6etscyll.pdf"
+ ],
+ "total_mismatches": [],
+ "unresolved_electives": [],
+ "conflicts": [
+  {
+   "code": "BBOK407",
+   "credits": {
+    "3": 27,
+    "2": 4
+   },
+   "urls": [
+    "https://vtu.ac.in/pdf/2022_3to8/34aerossch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/34agrisch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/34eisch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/34marinesch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/34mechasch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/38aidssch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/38ccesch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/38cesch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/actsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/aeroch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/autosch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/biomedsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/biotechsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/chemsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/civsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/ecesch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/enccsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/etsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/iemsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/indiotsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/ipesch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/mecsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/miningsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/raisch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/silksch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/smartsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/smmsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/textsch.pdf",
+    "https://vtu.ac.in/pdf/2022_3to8/vlsisch.pdf"
+   ]
+  }
+ ],
+ "totals_checked": 195
+}

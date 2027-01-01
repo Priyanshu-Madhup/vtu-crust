@@ -1,0 +1,215 @@
+[
+ {
+  "name": "Automobile Engineering",
+  "file": "pdf__2022_3to8__autosch.pdf",
+  "semesters": [
+   {
+    "total": 20,
+    "courses": [
+     "BAU301=3",
+     "BAU302=4",
+     "BAU303=4",
+     "BAU304=3",
+     "BAU305=1",
+     "BAU306x=3",
+     "BSCK307=1",
+     "BAU358x=1",
+     "BNSK359/BPEK359/BYOK359=0"
+    ]
+   },
+   {
+    "total": 20,
+    "courses": [
+     "BAU401=3",
+     "BAU402=4",
+     "BAU403=4",
+     "BAU404=1",
+     "BAU405x=3",
+     "BAU456x=1",
+     "BBOK407=3",
+     "BUHK408=1",
+     "BNSK459/BPEK459/BYOK459=0"
+    ]
+   }
+  ],
+  "electives": [
+   {
+    "credits": 3,
+    "codes": [
+     "BAU306A",
+     "BAU306B",
+     "BAU306C",
+     "BAU306D",
+     "BAU405A",
+     "BAU405B",
+     "BAU405C",
+     "BAU405D"
+    ]
+   },
+   {
+    "credits": 1,
+    "codes": [
+     "BAU358A",
+     "BAU358B",
+     "BAU358C",
+     "BAU358D",
+     "BAU456A",
+     "BAU456B",
+     "BAU456C",
+     "BAU456D"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Aerospace Engineering",
+  "file": "pdf__2022_3to8__34aerossch.pdf",
+  "semesters": [
+   {
+    "total": 20,
+    "courses": [
+     "BAS301=3",
+     "BAS302=4",
+     "BAS303/BAE303=4",
+     "BAS304=3",
+     "BASL305/BAEL305=1",
+     "BAS306x=3",
+     "BSCK307=1",
+     "BAS358x=1",
+     "BNSK359/BPEK359/BYOK359=0"
+    ]
+   },
+   {
+    "total": 20,
+    "courses": [
+     "BAS401=3",
+     "BAS402/BAE402=4",
+     "BAS403=4",
+     "BASL404=1",
+     "BAS405x=3",
+     "BAS456x=1",
+     "BBOK407=3",
+     "BUHK408=1",
+     "BNSK459/BPEK459/BYOK459=0"
+    ]
+   }
+  ],
+  "electives": [
+   {
+    "credits": 3,
+    "codes": [
+     "BAS306A",
+     "BAS306B",
+     "BAS306C",
+     "BAS306D",
+     "BAE306A",
+     "BAE306B",
+     "BAE306D",
+     "BAS405A",
+     "BAS405B",
+     "BAS405C",
+     "BAS405D",
+     "BAE405C"
+    ]
+   },
+   {
+    "credits": 1,
+    "codes": [
+     "BAS358A",
+     "BAS358B",
+     "BAS358C",
+     "BAS358D",
+     "BAE358A",
+     "BAE358B",
+     "BAE358D",
+     "BAS456A",
+     "BAS456B",
+     "BAS456C",
+     "BAS456D",
+     "BAE456B"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Biomedical Engineering",
+  "file": "pdf__2022_3to8__5biomedsch.pdf",
+  "semesters": [
+   {
+    "total": 22,
+    "courses": [
+     "BBM501=3",
+     "BBM502=4",
+     "BBM503=4",
+     "BBM504=1",
+     "BBM515x=3",
+     "BBM586=2",
+     "BRMK557=3",
+     "BESK508=2",
+     "BNSK559/BPEK559/BYOK559=0"
+    ]
+   },
+   {
+    "total": 18,
+    "courses": [
+     "BBM601=4",
+     "BBM602=4",
+     "BBM613x=3",
+     "BBM654x=3",
+     "BBM685=2",
+     "BBML606=1",
+     "BEI657=1",
+     "BNSK658/BPEK658/BYOK658=0",
+     "BIKS609=0"
+    ]
+   },
+   {
+    "total": 24,
+    "courses": [
+     "BBM701=4",
+     "BBM702=4",
+     "BBM703=4",
+     "BBM714x=3",
+     "BBM755x=3",
+     "BBM786=6"
+    ]
+   }
+  ],
+  "electives": [
+   {
+    "credits": 3,
+    "codes": [
+     "BBM515A",
+     "BBM515B",
+     "BBM515C",
+     "BBM515D",
+     "BBM613A",
+     "BBM613B",
+     "BBM613C",
+     "BBM613D",
+     "BBM654A",
+     "BBM654B",
+     "BBM654C",
+     "BBM654D",
+     "BBM714A",
+     "BBM714B",
+     "BBM714C",
+     "BBM714D",
+     "BBM755A",
+     "BBM755B",
+     "BBM755C",
+     "BBM755D"
+    ]
+   },
+   {
+    "credits": 1,
+    "codes": [
+     "BBM657A",
+     "BBM657B",
+     "BBM657C",
+     "BBM657D"
+    ]
+   }
+  ]
+ }
+]
